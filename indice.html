@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONSUMISMO SERVICIOS TECNOLOGICOS Y MAS BY JMJ</title>
+    
+    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'self';">
+    
+    <link rel="icon" type="image/jpg" href="/icon.jpg">
+    
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-color: #ef4444;
+            --accent-hover: #dc2626;
+            --nav-bg: #0f172a;
+            --nav-text: #ffffff;
+            --border-color: #e2e8f0;
+            --base-font-size: 16px;
+            --container-max-width: 1200px;
+            
+            /* Colores Estilo Imperial */
+            --imperial-gold: #c5a880;
+            --imperial-darkgold: #aa8453;
+            --imperial-burgundy: #581818;
+            --imperial-text: #eae0d5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-user-drag: none;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* Sistema de Visibilidad de Idiomas en el DOM */
+        body.lang-es .es-content { display: initial; }
+        body.lang-es .en-content, body.lang-es .fr-content { display: none; }
+        
+        body.lang-en .en-content { display: initial; }
+        body.lang-en .es-content, body.lang-en .fr-content { display: none; }
+        
+        body.lang-fr .fr-content { display: initial; }
+        body.lang-fr .es-content, body.lang-fr .en-content { display: none; }
+
+        /* Bloques contenedores por idioma */
+        body.lang-es div.es-content, body.lang-es section.es-content, body.lang-es article.es-content { display: block; }
+        body.lang-en div.en-content, body.lang-en section.en-content, body.lang-en article.en-content { display: block; }
+        body.lang-fr div.fr-content, body.lang-fr section.fr-content, body.lang-fr article.fr-content { display: block; }
+
+        .search-box input {
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+        }
+
+        .navbar {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            z-index: 1010;
+        }
+
+        .brand picture img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+            pointer-events: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--nav-text);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1010;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+        }
+
+        .nav-tabs li a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .nav-tabs li a:hover, .nav-tabs li a.active {
+            color: #ffffff;
+            background-color: var(--accent-color);
+        }
+
+        /* Selector de Idiomas */
+        .lang-selector {
+            display: flex;
+            background-color: #1e293b;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 0.6rem 1.2rem;
+            padding-right: 2.5rem;
+            border-radius: 30px;
+            border: 1px solid #334155;
+            background-color: #1e293b;
+            color: #fff;
+            font-size: 0.9rem;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            width: 260px;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+        }
+
+        .search-box .search-btn {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .main-container {
+            max-width: var(--container-max-width);
+            margin: 7rem auto 2rem auto; 
+            padding: 0 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: slideUp 0.4s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            margin-bottom: 2.5rem;
+            border-bottom: 4px solid var(--accent-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .content-row {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 3.5rem;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .content-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .content-text {
+            flex: 1.2;
+        }
+
+        .content-text h2 {
+            margin-bottom: 1.2rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .content-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            text-align: justify;
+            margin-bottom: 1.2rem;
+        }
+
+        .content-image {
+            flex: 0.8;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+        }
+
+        .content-image picture img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 1.5rem;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .flow-step .arrow {
+            color: var(--accent-color);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 4rem 3rem;
+            border-radius: 24px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .hero-section h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .hero-badge {
+            background-color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .overview-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .video-container-wrapper {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .imperial-screen {
+            display: none;
+            background: radial-gradient(circle, var(--imperial-burgundy) 0%, #200505 100%);
+            color: var(--imperial-text);
+            padding: 5rem 3rem;
+            border-radius: 24px;
+            text-align: center;
+            border: 4px solid var(--imperial-gold);
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .imperial-title {
+            font-family: 'Georgia', serif;
+            font-size: 3.5rem;
+            color: var(--imperial-gold);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .imperial-btn {
+            background: linear-gradient(135deg, var(--imperial-gold) 0%, var(--imperial-darkgold) 100%);
+            color: var(--imperial-burgundy);
+            padding: 1rem 2.5rem;
+            border: 2px solid #fff;
+            border-radius: 50px;
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin: 0.5rem;
+            display: inline-block;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .imperial-btn:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Estilos de la Pestaña Unificada de Búsqueda */
+        .search-results-panel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .search-result-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-badge {
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .result-go-btn {
+            background: var(--nav-bg);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .result-go-btn:hover {
+            background: var(--accent-color);
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+
+        .device-indicator {
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--nav-bg);
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            margin-top: auto;
+        }
+
+        .footer-legal-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .menu-toggle { display: block; }
+            .nav-controls {
+                position: fixed; top: 0; right: -100%; 
+                width: 280px; height: 100vh;
+                background-color: #0b1329; flex-direction: column;
+                padding: 6rem 1.5rem; gap: 1.5rem;
+                transition: right 0.3s ease; box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+            }
+            .nav-controls.open { right: 0; }
+            .nav-tabs { flex-direction: column; width: 100%; }
+            .content-row { flex-direction: column !important; gap: 2rem; padding: 1.5rem; }
+            .content-image picture img { height: 240px; }
+            .hero-section h2 { font-size: 2rem; }
+            .imperial-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+
+<body class="device-pc lang-es">
+
+    <nav class="navbar">
+        <div class="brand">
+            <picture>
+                <img src="/icon.jpg" alt="icon">
+            </picture>
+            <div>
+                <span>consumismo</span>
+                <span style="font-size: 0.55rem; display: block; color: var(--accent-color);">BY JMJFENIXASOCIACION AND STYMASBYJMJ</span>
+            </div>
+        </div>
+        
+        <button class="menu-toggle" id="menuToggleBtn" onclick="toggleMenu()">☰</button>
+        
+        <div class="nav-controls" id="navControls">
+            <div class="device-indicator" id="deviceIndicator">🖥️ Modo: PC</div>
+
+            <div class="lang-selector">
+                <button class="lang-btn active" id="btn-lang-es" onclick="changeLanguage('es')">ES</button>
+                <button class="lang-btn" id="btn-lang-en" onclick="changeLanguage('en')">EN</button>
+                <button class="lang-btn" id="btn-lang-fr" onclick="changeLanguage('fr')">FR</button>
+            </div>
+
+            <ul class="nav-tabs">
+                <li>
+                    <a onclick="switchPage('main')" id="tab-main" class="active">
+                        <span class="es-content">Inicio</span><span class="en-content">Home</span><span class="fr-content">Accueil</span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="switchPage('inicio')" id="tab-inicio">
+                        <span class="es-content">Introducción</span><span class="en-content">Introduction</span><span class="fr-content">Introduction</span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="switchPage('contexto')" id="tab-contexto">
+                        <span class="es-content">Origen</span><span class="en-content">Origin</span><span class="fr-content">Origine</span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="switchPage('mecanismo')" id="tab-mecanismo">
+                        <span class="es-content">Mecanismo</span><span class="en-content">Mechanism</span><span class="fr-content">Mécanisme</span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="switchPage('impacto')" id="tab-impacto">
+                        <span class="es-content">Impacto</span><span class="en-content">Impact</span><span class="fr-content">Impact</span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="switchPage('responsable')" id="tab-responsable" style="color: #38bdf8;">
+                        <span class="es-content">Responsable</span><span class="en-content">Responsible</span><span class="fr-content">Responsable</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar / Search / Chercher..." onkeyup="liveSearch()">
+                <button class="search-btn">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        
+        <div id="noResults" class="no-results">
+            <span class="es-content">No se han encontrado elementos coincidentes.</span>
+            <span class="en-content">No matching items found.</span>
+            <span class="fr-content">Aucun élément correspondant trouvé.</span>
+        </div>
+
+        <section id="page-search-results" class="page-content">
+            <div class="page-header">
+                <h1>
+                    <span class="es-content">Resultados de Búsqueda</span>
+                    <span class="en-content">Search Results</span>
+                    <span class="fr-content">Résultats de la Recherche</span>
+                </h1>
+            </div>
+            <div class="search-results-panel" id="searchResultsContainer"></div>
+        </section>
+
+        <section id="page-main" class="page-content active">
+            <div class="hero-section">
+                <div class="hero-badge">
+                    <span class="es-content">Análisis Global Socioeconómico</span>
+                    <span class="en-content">Global Socioeconomic Analysis</span>
+                    <span class="fr-content">Analyse Socio-Économique Globale</span>
+                </div>
+                <h2>
+                    <span class="es-content">Consumismo</span>
+                    <span class="en-content">Consumerism</span>
+                    <span class="fr-content">Consumérisme</span>
+                </h2>
+                <p>
+                    <span class="es-content">Descubre el engranaje invisible del sistema global: las estrategias psicológicas, la historia y las consecuencias ambientales de la cultura del descarte.</span>
+                    <span class="en-content">Discover the invisible gears of the global system: psychological strategies, history, and the environmental consequences of throwaway culture.</span>
+                    <span class="fr-content">Découvrez les rouages invisibles du système mondial : stratégies psychologiques, histoire et conséquences environnementales de la culture du jetable.</span>
+                </p>
+                <div style="font-size: 0.9rem; color: #64748b;">SERVICIOS TECNOLOGICOS Y MAS BY JMJ</div>
+            </div>
+
+            <div class="page-header">
+                <h1 style="font-size: 1.6rem;">
+                    <span class="es-content">Mapa de Navegación del Sistema</span>
+                    <span class="en-content">System Navigation Map</span>
+                    <span class="fr-content">Carte de Navigation du Système</span>
+                </h1>
+            </div>
+
+            <div class="grid-overview">
+                <div class="overview-card" onclick="switchPage('inicio')">
+                    <h3 class="es-content">El chip del descarte</h3><h3 class="en-content">The Discard Chip</h3><h3 class="fr-content">La puce du jetable</h3>
+                    <p class="es-content">Análisis introductorio sobre las necesidades creadas por redes y algoritmos.</p>
+                    <p class="en-content">Introductory analysis of the needs created by networks and algorithms.</p>
+                    <p class="fr-content">Analyse introductive sur les besoins créés par les réseaux et les algorithmes.</p>
+                </div>
+                <div class="overview-card" onclick="switchPage('contexto')">
+                    <h3 class="es-content">Origen y Evolución</h3><h3 class="en-content">Origin and Evolution</h3><h3 class="fr-content">Origine et Évolution</h3>
+                    <p class="es-content">Desde la Revolución Industrial y la producción en masa hasta el e-commerce.</p>
+                    <p class="en-content">From the Industrial Revolution and mass production to e-commerce.</p>
+                    <p class="fr-content">De la Révolution Industrielle et la production de masse jusqu'au e-commerce.</p>
+                </div>
+                <div class="overview-card" onclick="switchPage('mecanismo')">
+                    <h3 class="es-content">Marketing Psicológico</h3><h3 class="en-content">Psychological Marketing</h3><h3 class="fr-content">Marketing Psychologique</h3>
+                    <p class="es-content">La obsolescencia programada y percibida regulando el movimiento perpetuo.</p>
+                    <p class="en-content">Planned and perceived obsolescence regulating perpetual movement.</p>
+                    <p class="fr-content">L'obsolescence programmée et perçue régulant le mouvement perpétuel.</p>
+                </div>
+                <div class="overview-card" onclick="switchPage('impacto')">
+                    <h3 class="es-content">Afectación y Futuro</h3><h3 class="en-content">Impact and Future</h3><h3 class="fr-content">Impact et Avenir</h3>
+                    <p class="es-content">El verdadero precio de la ilusión: crisis de valores y contaminación.</p>
+                    <p class="en-content">The real price of illusion: crisis of values and planetary pollution.</p>
+                    <p class="fr-content">Le vrai prix de l'illusion : crise des valeurs et pollution planétaire.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-inicio" class="page-content">
+            <div class="page-header">
+                <h1>
+                    <span class="es-content">Introducción</span><span class="en-content">Introduction</span><span class="fr-content">Introduction</span>
+                </h1>
+            </div>
+            
+            <div class="content-row search-item es-content" data-page="inicio" data-lang="es">
+                <div class="content-text">
+                    <h2>El chip de "comprar, usar y tirar"</h2>
+                    <p>¿Alguna vez has sentido que necesitas el último modelo de teléfono o esas zapatillas que viste en redes, aunque las tuyas estén perfectas? No eres tú, es el consumismo en acción.</p>
+                    <p>Más que un simple hábito de compras, el consumismo es el motor invisible que mueve al mundo actual, convenciéndonos de que nuestra felicidad depende de lo que acumulamos, logrando así que nunca sea suficiente.</p>
+                </div>
+                <div class="content-image">
+                    <picture>
+                        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80" alt="Chip Descarte">
+                    </picture>
+                </div>
+            </div>
+
+            <div class="content-row search-item en-content" data-page="inicio" data-lang="en">
+                <div class="content-text">
+                    <h2>The "buy, use, and throw away" chip</h2>
+                    <p>Have you ever felt that you need the latest phone model or those sneakers you saw on social media, even though yours are perfect? It's not you, it's consumerism in action.</p>
+                    <p>More than a simple shopping habit, consumerism is the invisible engine that moves today's world, convincing us that our happiness depends on what we accumulate, making sure it is never enough.</p>
+                </div>
+                <div class="content-image">
+                    <picture>
+                        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80" alt="Chip Descarte">
+                    </picture>
+                </div>
+            </div>
+
+            <div class="content-row search-item fr-content" data-page="inicio" data-lang="fr">
+                <div class="content-text">
+                    <h2>La puce du "acheter, utiliser, jeter"</h2>
+                    <p>Avez-vous déjà eu l'impression d'avoir besoin du dernier modèle de téléphone ou des baskets vues sur les réseaux sociaux, alors que les vôtres sont parfaites ? Ce n'est pas vous, c'est le consumérisme en action.</p>
+                    <p>Plus qu'une simple habitude d'achat, le consumérisme est le moteur invisible qui fait bouger le monde actuel, nous convainquant que notre bonheur dépend de ce que nous accumulons, faisant en sorte que ce ne soit jamais assez.</p>
+                </div>
+                <div class="content-image">
+                    <picture>
+                        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80" alt="Chip Descarte">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-contexto" class="page-content">
+            <div class="page-header">
+                <h1>
+                    <span class="es-content">Origen y Concepto</span><span class="en-content">Origin and Concept</span><span class="fr-content">Origine et Concept</span>
+                </h1>
+            </div>
+
+            <div class="es-content">
+                <div class="content-row search-item" data-page="contexto" data-lang="es">
+                    <div class="content-text">
+                        <h2>1. La creación del consumismo</h2>
+                        <p>Nació con la Revolución Industrial y la producción en masa. Al poder fabricar miles de productos en poco tiempo, las fábricas necesitaban compras masivas para que el negocio fuera rentable.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1513828583815-c49c80f43bb6?w=600&q=80" alt="Industrial">
+                        </picture>
+                    </div>
+                </div>
+                <div class="content-row reverse search-item" data-page="contexto" data-lang="es">
+                    <div class="content-text">
+                        <h2>2. Su evolución</h2>
+                        <p>De los mercados locales pasamos a los centros comerciales y al comercio electrónico con un solo clic impulsado por redes sociales.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=600&q=80" alt="Evolucion">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+
+            <div class="en-content">
+                <div class="content-row search-item" data-page="contexto" data-lang="en">
+                    <div class="content-text">
+                        <h2>1. The creation of consumerism</h2>
+                        <p>It was born with the Industrial Revolution and mass production. Being able to manufacture thousands of products quickly meant factories required massive purchases to be profitable.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1513828583815-c49c80f43bb6?w=600&q=80" alt="Industrial">
+                        </picture>
+                    </div>
+                </div>
+                <div class="content-row reverse search-item" data-page="contexto" data-lang="en">
+                    <div class="content-text">
+                        <h2>2. Its evolution</h2>
+                        <p>From local markets, we moved to shopping malls and one-click e-commerce driven heavily by social networks.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=600&q=80" alt="Evolucion">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fr-content">
+                <div class="content-row search-item" data-page="contexto" data-lang="fr">
+                    <div class="content-text">
+                        <h2>1. La création du consumérisme</h2>
+                        <p>Il est né avec la Révolution Industrielle et la production de masse. Pouvant fabriquer des milliers de produits rapidement, les usines exigeaient des achats massifs pour être rentables.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1513828583815-c49c80f43bb6?w=600&q=80" alt="Industrial">
+                        </picture>
+                    </div>
+                </div>
+                <div class="content-row reverse search-item" data-page="contexto" data-lang="fr">
+                    <div class="content-text">
+                        <h2>2. Son évolution</h2>
+                        <p>Des marchés locaux, nous sommes passés aux centres commerciaux et au e-commerce en un clic propulsé par les réseaux sociaux.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=600&q=80" alt="Evolucion">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-mecanismo" class="page-content">
+            <div class="page-header">
+                <h1>
+                    <span class="es-content">Funcionamiento</span><span class="en-content">Mechanism</span><span class="fr-content">Mécanisme</span>
+                </h1>
+            </div>
+
+            <div class="es-content">
+                <div class="content-row search-item" data-page="mecanismo" data-lang="es">
+                    <div class="content-text">
+                        <h2>Marketing Psicológico</h2>
+                        <p>Este sistema se maneja a través de estrategias combinadas como la obsolescencia programada (duración limitada del objeto) y la obsolescencia percibida (cambio estético para forzar obsolescencia psicológica).</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="Marketing">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+
+            <div class="en-content">
+                <div class="content-row search-item" data-page="mecanismo" data-lang="en">
+                    <div class="content-text">
+                        <h2>Psychological Marketing</h2>
+                        <p>This system operates through strategies like planned obsolescence (limited lifespan of the object) and perceived obsolescence (aesthetic changes to force structural psychological needs).</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="Marketing">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fr-content">
+                <div class="content-row search-item" data-page="mecanismo" data-lang="fr">
+                    <div class="content-text">
+                        <h2>Marketing Psychologique</h2>
+                        <p>Ce système fonctionne à travers des stratégies combinées telles que l'obsolescence programmée (durée de vie limitée) et l'obsolescence perçue (changements esthétiques pour forcer le besoin psychologique).</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="Marketing">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-impacto" class="page-content">
+            <div class="page-header">
+                <h1>
+                    <span class="es-content">Impacto Global</span><span class="en-content">Global Impact</span><span class="fr-content">Impact Global</span>
+                </h1>
+            </div>
+
+            <div class="es-content">
+                <div class="content-row search-item" data-page="impacto" data-lang="es">
+                    <div class="content-text">
+                        <h2>Costos Ambientales Reales</h2>
+                        <p>Para producir masivamente se explotan recursos naturales de forma insostenible, contaminando tierras, mares y el aire del mañana.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=600&q=80" alt="Ambiental">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+
+            <div class="en-content">
+                <div class="content-row search-item" data-page="impacto" data-lang="en">
+                    <div class="content-text">
+                        <h2>Real Environmental Costs</h2>
+                        <p>Mass production exploits natural resources unsustainably, heavily polluting land, seas, and the air of tomorrow.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=600&q=80" alt="Ambiental">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fr-content">
+                <div class="content-row search-item" data-page="impacto" data-lang="fr">
+                    <div class="content-text">
+                        <h2>Coûts Environnementaux Réels</h2>
+                        <p>La production de masse exploite les ressources naturelles de manière insoutenable, polluant les terres, les mers et l'air de demain.</p>
+                    </div>
+                    <div class="content-image">
+                        <picture>
+                            <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=600&q=80" alt="Ambiental">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-responsable" class="page-content">
+            <div id="videoSection" class="video-container-wrapper">
+                <div class="page-header" style="border-color: var(--imperial-gold);">
+                    <h1>
+                        <span class="es-content">Sección Especial: El Cambio</span>
+                        <span class="en-content">Special Section: The Change</span>
+                        <span class="fr-content">Section Spéciale : Le Changement</span>
+                    </h1>
+                </div>
+                <h2>
+                    <span class="es-content">De nosotros depende hacer el Cambio de hábitos</span>
+                    <span class="en-content">It is up to us to make the Change of habits</span>
+                    <span class="fr-content">C'est à nous de faire le Changement d'habitudes</span>
+                </h2>
+
+                <div class="video-wrapper">
+                    <iframe id="youtubePlayer" width="980" height="551" src="https://www.youtube.com/embed/1Xar55g7PYE?enablejsapi=1&rel=0&iv_load_policy=3&modestbranding=1&disablekb=1" title="Consumo Responsable" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                    <span class="es-content">¿Video finalizado?</span><span class="en-content">Video finished?</span><span class="fr-content">Vidéo terminée?</span>
+                    <span onclick="triggerImperialScreen()" style="color: var(--accent-color); cursor: pointer; text-decoration: underline; font-weight: bold;">
+                        <span class="es-content">Haz clic aquí para avanzar manualmente</span>
+                        <span class="en-content">Click here to proceed manually</span>
+                        <span class="fr-content">Cliquez ici pour continuer manuellement</span>
+                    </span>.
+                </p>
+            </div>
+
+            <div id="imperialScreen" class="imperial-screen">
+                <div class="imperial-title">
+                    <span class="es-content">¡Gracias por tu visita!</span>
+                    <span class="en-content">Thank you for your visit!</span>
+                    <span class="fr-content">Merci pour votre visite!</span>
+                </div>
+                
+                <p style="max-width: 700px; margin: 0 auto 2.5rem auto; font-size: 1.1rem; line-height: 1.8;">
+                    <span class="es-content">Has completado el módulo. JMJFENIXASOCIACION agradece tu valioso tiempo. Puedes elegir libremente tu siguiente acción sin redirecciones automáticas forzadas.</span>
+                    <span class="en-content">You have completed the module. JMJFENIXASOCIACION thanks you for your valuable time. You can freely choose your next action without forced automatic redirects.</span>
+                    <span class="fr-content">Vous avez terminé le module. JMJFENIXASOCIACION vous remercie pour votre temps précieux. Vous pouvez choisir librement votre action sans redirections automatiques forcées.</span>
+                </p>
+
+                <div>
+                    <a onclick="resetToMenu()" class="imperial-btn">
+                        <span class="es-content">⬅️ Permanecer aquí / Volver al Menú</span>
+                        <span class="en-content">⬅️ Stay here / Return to Menu</span>
+                        <span class="fr-content">⬅️ Rester ici / Retour au Menu</span>
+                    </a>
+                    
+                    <a href="https://www.youtube.com/watch?v=1Xar55g7PYE" target="_blank" class="imperial-btn" style="background: #fff; color: #000;">
+                        <span class="es-content">🌐 Ver en YouTube externo ➔</span>
+                        <span class="en-content">🌐 View on external YouTube ➔</span>
+                        <span class="fr-content">🌐 Voir sur YouTube externe ➔</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-legal-container">
+            <p style="font-weight: bold; color: #cbd5e1; margin-bottom: 0.6rem;">&copy; 2026 - JMJFENIXASOCIACION AND STYMASBYJMJ.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Protección Frame-busting
+        if (self !== top) { top.location = self.location; }
+
+        // SISTEMA DE SEGURIDAD EXTREMA: Antinspección y bloqueo de teclado global
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            // Bloquear F12
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            // Bloquear Ctrl+Shift+I (Inspeccionar)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                return false;
+            }
+            // Bloquear Ctrl+Shift+J (Consola)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+                e.preventDefault();
+                return false;
+            }
+            // Bloquear Ctrl+Shift+C (Inspector de elementos)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+                e.preventDefault();
+                return false;
+            }
+            // Bloquear Ctrl+U (Ver código fuente de la página)
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // API de Youtube para controlar la finalización de forma nativa
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        let player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtubePlayer', {
+                events: { 'onStateChange': onPlayerStateChange }
+            });
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                triggerImperialScreen();
+            }
+        }
+
+        // Activación limpia de la pantalla final sin redirección invasiva
+        function triggerImperialScreen() {
+            document.getElementById('videoSection').style.display = 'none';
+            document.getElementById('imperialScreen').style.display = 'block';
+        }
+
+        function resetToMenu() {
+            document.getElementById('videoSection').style.display = 'block';
+            document.getElementById('imperialScreen').style.display = 'none';
+            switchPage('main');
+        }
+
+        // Sistema dinámico del selector de idiomas sin recargar DOM
+        function changeLanguage(langCode) {
+            document.body.className = document.body.className.replace(/lang-\w+/g, 'lang-' + langCode);
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-lang-' + langCode).classList.add('active');
+            
+            // Si hay una búsqueda activa, re-ejecutar en tiempo real bajo el nuevo contexto de idioma
+            if(document.getElementById('searchInput').value.trim() !== "") {
+                liveSearch();
+            }
+        }
+
+        // Detección Responsiva de Plataformas
+        function optimizeForDevice() {
+            const width = window.innerWidth;
+            const userAgent = navigator.userAgent.toLowerCase();
+            const indicator = document.getElementById('deviceIndicator');
+            let dev = "pc"; let icon = "🖥️";
+
+            if (/mobi|android|iphone|ipad/i.test(userAgent) || width <= 992) { dev = "mobile"; icon = "📱"; }
+            else if (/smart-tv|smarttv|googletv/i.test(userAgent) || width >= 2000) { dev = "tv"; icon = "📺"; }
+
+            if(indicator) indicator.innerHTML = `${icon} Modo: ${dev.toUpperCase()}`;
+        }
+        window.addEventListener('DOMContentLoaded', optimizeForDevice);
+        window.addEventListener('resize', optimizeForDevice);
+
+        function toggleMenu() {
+            const nc = document.getElementById('navControls');
+            const btn = document.getElementById('menuToggleBtn');
+            if (nc.classList.contains('open')) {
+                nc.classList.remove('open'); btn.innerText = "☰";
+            } else {
+                nc.classList.add('open'); btn.innerText = "✕";
+            }
+        }
+
+        function switchPage(pageId) {
+            // Ocultar panel de búsqueda si se navega a una pestaña normal
+            document.getElementById('page-search-results').style.display = 'none';
+
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(p => p.classList.remove('active'));
+
+            const tabs = document.querySelectorAll('.nav-tabs li a');
+            tabs.forEach(t => t.classList.remove('active'));
+
+            const activePage = document.getElementById('page-' + pageId);
+            if (activePage) { activePage.classList.add('active'); activePage.style.display = 'block'; }
+            
+            const activeTab = document.getElementById('tab-' + pageId);
+            if (activeTab) activeTab.classList.add('active');
+
+            document.getElementById('noResults').style.display = 'none';
+            
+            if(window.innerWidth <= 992) {
+                document.getElementById('navControls').classList.remove('open');
+                document.getElementById('menuToggleBtn').innerText = "☰";
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // BÚSQUEDA AVANZADA MULTILINGÜE MULTIPÁGINA INTEGRADA
+        function liveSearch() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('searchResultsContainer');
+            const resultsView = document.getElementById('page-search-results');
+            const noResults = document.getElementById('noResults');
+            
+            // Si la barra está limpia, restaurar la vista original del menú
+            if (filter === "") {
+                resultsView.style.display = 'none';
+                noResults.style.display = 'none';
+                const activeTab = document.querySelector('.nav-tabs li a.active');
+                if (activeTab) {
+                    switchPage(activeTab.id.replace('tab-', ''));
+                } else {
+                    switchPage('main');
+                }
+                return;
+            }
+
+            // Ocultar todas las páginas base para superponer los resultados unificados
+            document.querySelectorAll('.page-content').forEach(p => {
+                p.classList.remove('active');
+                p.style.display = 'none';
+            });
+
+            resultsContainer.innerHTML = "";
+            resultsView.style.display = 'block';
+            resultsView.classList.add('active');
+
+            // Seleccionar e iterar sobre todos los elementos con contenido sin importar el idioma activo
+            const items = document.querySelectorAll('.search-item');
+            let matchCount = 0;
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                if (text.includes(filter)) {
+                    matchCount++;
+                    const pageTarget = item.getAttribute('data-page');
+                    const langTarget = item.getAttribute('data-lang');
+                    
+                    // Extraer título o primeros caracteres del nodo encontrado
+                    const heading = item.querySelector('h2') ? item.querySelector('h2').innerText : "Sección Encontrada";
+                    const snippet = item.querySelector('p') ? item.querySelector('p').innerText.substring(0, 140) + "..." : "";
+
+                    // Crear la tarjeta de coincidencia interactiva
+                    const card = document.createElement('div');
+                    card.className = "search-result-card";
+                    card.innerHTML = `
+                        <div>
+                            <span class="result-badge">${langTarget.toUpperCase()}</span>
+                            <h3 style="font-size:1.1rem; margin-bottom:0.2rem;">${heading}</h3>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">${snippet}</p>
+                        </div>
+                        <div>
+                            <button class="result-go-btn" onclick="goToSearchResult('${pageTarget}', '${langTarget}')">
+                                <span>Ir ➔</span>
+                            </button>
+                        </div>
+                    `;
+                    resultsContainer.appendChild(card);
+                }
+            });
+
+            noResults.style.display = (matchCount === 0) ? 'block' : 'none';
+        }
+
+        // Función de redirección y auto-conmutación de idioma desde el buscador
+        function goToSearchResult(pageId, langCode) {
+            // 1. Cambiar automáticamente al idioma del resultado seleccionado
+            changeLanguage(langCode);
+            // 2. Limpiar el cuadro de búsqueda
+            document.getElementById('searchInput').value = "";
+            // 3. Dirigir al usuario a la sección exacta
+            switchPage(pageId);
+        }
+    </script>
+</body>
+</html>
